@@ -1,0 +1,839 @@
+{
+  "Routes": [
+    // Auth service routes starts ------------------------------------------
+
+    // Register
+    {
+      "DownstreamPathTemplate": "/api/Auth/register-user",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "authservice",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Auth/register-user",
+      "UpstreamHttpMethod": [ "Post" ]
+    },
+
+    // Login
+    {
+      "DownstreamPathTemplate": "/api/Auth/login",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "authservice",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Auth/login",
+      "UpstreamHttpMethod": [ "Post" ]
+    },
+
+    // Change Password
+    {
+      "DownstreamPathTemplate": "/api/Auth/change-password",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "authservice",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Auth/change-password",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Auth service routes ends ------------------------------------------
+
+
+    // Quiz service routes starts ------------------------------------------
+
+    // Create quizzes
+    {
+      "DownstreamPathTemplate": "/quizzes",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get all quizzes
+    {
+      "DownstreamPathTemplate": "/quizzes",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes",
+      "UpstreamHttpMethod": [ "Get" ]
+    },
+
+    // Get single quiz
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}",
+      "UpstreamHttpMethod": [ "Get" ]
+    },
+
+    // Update quiz
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Delete quiz
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}",
+      "UpstreamHttpMethod": [ "Delete" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Publish quiz
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/publish",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/publish",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Unpublish quiz
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/unpublish",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/unpublish",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Toggle Quiz like
+    {
+      "DownstreamPathTemplate": "/quiz-like/{quizId}/like",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quiz-like/{quizId}/like",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get Quiz like count
+    {
+      "DownstreamPathTemplate": "/quiz-like/{quizId}/likes",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quiz-like/{quizId}/likes",
+      "UpstreamHttpMethod": [ "Get" ]
+    },
+
+    // Get User Has liked quiz
+    {
+      "DownstreamPathTemplate": "/quiz-like/{quizId}/liked",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quiz-like/{quizId}/liked",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get most liked quizes
+    {
+      "DownstreamPathTemplate": "/quiz-like/most-liked",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quiz-like/most-liked",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get user's liked quizes
+    {
+      "DownstreamPathTemplate": "/quiz-like/liked",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quiz-like/liked",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Check Quiz Service health
+    {
+      "DownstreamPathTemplate": "/quizzes/health",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/health",
+      "UpstreamHttpMethod": [ "Get" ]
+    },
+
+    // Quiz service routes ends ------------------------------------------
+
+
+    // Question service routes starts ------------------------------------------
+
+    // Create question
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get questions
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get single question
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Update question
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Delete question
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}",
+      "UpstreamHttpMethod": [ "Delete" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Reorder questions
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/reorder",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/reorder",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Duplicate questions
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/duplicate",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/duplicate",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Bulk delete questions
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions",
+      "UpstreamHttpMethod": [ "Delete" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Copy question to another quiz
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/copy/{targetQuizId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/copy/{targetQuizId}",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+
+    // Question service routes ends ------------------------------------------
+
+
+    // Option service routes starts ------------------------------------------
+
+    // Create option
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get options
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+
+    // Get single option
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options/{optionId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options/{optionId}",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Update option
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options/{optionId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options/{optionId}",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Delete option
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options/{optionId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options/{optionId}",
+      "UpstreamHttpMethod": [ "Delete" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Reorder options
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options/reorder",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options/reorder",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Set Correct options
+    {
+      "DownstreamPathTemplate": "/quizzes/{quizId}/questions/{questionId}/options/correct",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "quizservice",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/quizzes/{quizId}/questions/{questionId}/options/correct",
+      "UpstreamHttpMethod": [ "Patch" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Option service routes ends ------------------------------------------
+
+
+    // Attempt service routes starts ------------------------------------------
+
+    // Start Attempt
+    {
+      "DownstreamPathTemplate": "/attempts/start/{quizId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/start/{quizId}",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Save Answer
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/answers",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/answers",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Submit Attempt
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/submit",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/submit",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get Attempts
+    {
+      "DownstreamPathTemplate": "/attempts/my-attempts",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/my-attempts",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get Single Attempt
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get Attempt Result
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/result",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/result",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get Attempt Review
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/review",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/review",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Get Pending Attempts
+    {
+      "DownstreamPathTemplate": "/attempts/pending",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/pending",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Resume Attempt
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/resume",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/resume",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Grade Single Answer
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/answers/{questionId}/grade",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/answers/{questionId}/grade",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Finalize Attempt Grading
+    {
+      "DownstreamPathTemplate": "/attempts/{attemptId}/finalize",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/{attemptId}/finalize",
+      "UpstreamHttpMethod": [ "Post" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    // Check Attempt service health
+    {
+      "DownstreamPathTemplate": "/attempts/health",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "attemptservice",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/attempts/health",
+      "UpstreamHttpMethod": [ "Get" ],
+
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    }
+
+    // Attempt service routes ends ------------------------------------------
+
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5289"
+  }
+}
